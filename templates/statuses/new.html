@@ -1,0 +1,32 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/statuses.html'
+%}
+<h1>Create a new project status</h1>
+<h4>Enter a new project status to be used in the system.</h4>
+<form action="{{url_for('statuses.create_status')}}" method="POST">
+  <label for="status">Status Name</label>
+  <input
+    type="text"
+    id="status"
+    name="status"
+    placeholder="Enter Project Status"
+    required
+  />
+  <button type="submit">Create New Status</button>
+</form>
+
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/projects.html'
+%}
+<h1>Search Projects By Department</h1>
+{% if request.args.get('department') %}
+<h4>Showing {{projects|length}} projects belonging to the {{request.args.get('department')}} department.</h4>
+{% else %}
+<h4>Search for projects by department.</h4>
+{% endif %}
+<form action="{{url_for('projects.search_by_department')}}" method="GET" class="main-form">
+  <label for="department">Department</label>
+  <select name="department">
+    {% for dept in departments %}
+    <option value="{{dept.name}}"
+    {% if dept.name == request.args.get('department') %} selected {% endif %}
+    >{{dept.name}}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Search</button>
+</form>
+{% if request.args.get('department') %}
+{% include 'util/projects_table.html' %} 
+{% endif %}
+{% endblock %}
+

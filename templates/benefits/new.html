@@ -1,0 +1,32 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/benefits.html'
+%}
+<h1>New Benefit</h1>
+<h4>Create a new benefit type.</h4>
+<form action="{{url_for('benefits.create_benefit')}}" method="POST">
+  <label for="name">Benefit Name</label>
+  <input
+    type="text"
+    id="name"
+    name="name"
+    placeholder="Enter Benefit Name"
+    required
+  />
+  <button type="submit">Create Benefit</button>
+</form>
+
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

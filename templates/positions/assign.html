@@ -1,0 +1,47 @@
+{% extends "base.html" %} {% block content %} {% include
+'subnavs/positions.html' %}
+<h1>Assign Job Position</h1>
+<h4>Assign a job position to an employee.</h4>
+<form action="{{url_for('positions.assign_position')}}" method="post">
+  <label for="ssn">Employee</label>
+  <select name="ssn">
+    {% for employee_iter in employees %}
+    <option value="{{employee_iter.ssn}}">
+    {{employee_iter.first_name}} {{employee_iter.last_name}} ({{employee_iter.ssn}})
+    </option>
+    {% endfor %}
+  </select>
+  <label for="position_name">Position</label>
+  <select name="position_name">
+    {% for position_iter in positions %}
+    <option value="{{position_iter.name}}">{{position_iter.name}}</option>
+    {% endfor %}
+  </select>
+  <label for="salary">Salary</label>
+  <input type="number" name="salary" placeholder="Salary" />
+  <label for="start_date">Start Date</label>
+  <input type="date" name="start_date" placeholder="Start Date" required />
+  <label for="end_date">End Date</label>
+  <input
+    type="date"
+    name="end_date"
+    placeholder="End Date (Blank if present)"
+    />
+  <button type="submit">Assign</button>
+</form>
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

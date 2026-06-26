@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/project.html'
+%}
+<h1>Project Roles</h1>
+{% with given_date = request.args.get("given_date"), project_id = request.args.get("project_id") %}
+{% if given_date and project_id %}
+<h4>There are {{employee_projects|length}} active roles as of {{given_date}}.</h4>
+{% elif project_id %}
+<h4>There have been a total of {{employee_projects|length}} roles for this project.</h4>
+{% else %}
+<h4>See all of the current and past roles for a project.</h4>
+{% endif %}
+{% endwith %}
+<form action="{{url_for('project.get_project_roles')}}" method="get">
+  <label for="project_id">Select Project Name</label>
+  <select name="project_id">
+    {% for project_iter in projects %}
+    <option {% if project_iter.project_id|string == request.args.get('project_id') %}selected{% endif %} value="{{project_iter.project_id}}">
+    {{project_iter.project_name}} ({{project_iter.project_id}})
+    </option>
+    {% endfor %}
+  </select>
+  <label for="given_date">(Optional) Specify a date to only show roles active then.</label>
+  <input type="date" name="given_date" placeholder="Given Date" 
+    value={{request.args.get('given_date')}}
+  />
+  <label for="role">(Optional) Only show a specific role.</label>
+  <select name="role">
+    <option value="all">All Roles</option>
+    {% for role in roles %}
+    <option value="{{role.role_name}}"
+      {% if role.role_name == request.args.get('role') %}selected{% endif %}
+    >{{role.role_name}}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Get Roles</button>
+</form>
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% include 'util/employeeprojects_table.html' %}
+{% endblock %}

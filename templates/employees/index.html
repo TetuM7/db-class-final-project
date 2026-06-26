@@ -1,0 +1,6 @@
+{% extends "base.html" %} {% block content %} {% include
+'subnavs/employees.html' %}
+
+<h1>All Employees</h1>
+<h4>Showing all {{employees|length}} employees.</h4>
+{% include 'util/employee_table.html' %} {% endblock %}

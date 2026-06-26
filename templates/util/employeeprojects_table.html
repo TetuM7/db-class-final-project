@@ -1,0 +1,42 @@
+{% if employee_projects|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Project Name</th>
+    <th>Employee Name</th>
+    <th>Role</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+
+  {% for employee_project in employee_projects %}
+  <tr>
+    <td>{{ employee_project.project_name }}</td>
+    <td>{{ employee_project.first_name}} {{employee_project.last_name}}</td>
+    <td>{{ employee_project.project_role }}</td>
+    <td>{{ employee_project.start_date }}</td>
+    <td>{{ employee_project.end_date }}</td>
+    <td>
+      <a
+        href="{{url_for('project.update_project_role', employeeproject_id=employee_project.employeeproject_id)}}"
+        >Update</a
+      >
+    </td>
+    <td>
+      <form action="{{url_for('project.delete_project_role')}}" method="POST">
+        <input
+          type="hidden"
+          name="employeeproject_id"
+          value="{{employee_project.employeeproject_id}}"
+        />
+        <button class="delete-btn" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<div class="no-rows">No projects found.</div>
+{% endif %}

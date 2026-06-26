@@ -1,0 +1,36 @@
+{% if projects|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Project ID</th>
+    <th>Project Name</th>
+    <th>Department</th>
+    <th>Status</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+
+  {% for project in projects %}
+  <tr>
+    <td>{{ project.project_id }}</td>
+    <td>{{ project.project_name }}</td>
+    <td>{{ project.department_name }}</td>
+    <td>{{ project.status }}</td>
+    <td>
+      <a
+        href="{{url_for('projects.update_project', project_id=project.project_id)}}"
+        >Update</a
+      >
+    </td>
+    <td>
+      <form action="{{url_for('projects.delete_project')}}" method="POST">
+        <input type="hidden" name="project_id" value="{{project.project_id}}" />
+        <button class="delete-btn" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<div class="no-rows">No projects found.</div>
+{% endif %}

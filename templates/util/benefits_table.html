@@ -1,0 +1,27 @@
+{% if benefits|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Benefit Name</th>
+    <th>Edit</th>
+    <th>Delete</th>
+  </tr>
+
+  {% for benefit in benefits %}
+  <tr>
+    <td>{{ benefit.name }}</td>
+    <td>
+      <a href="{{url_for('benefits.update_benefit')}}">Edit</a>
+    </td>
+    <td>
+      <form action="{{url_for('benefits.delete_benefit')}}" method="POST">
+        <input type="hidden" name="benefit_name" value="{{benefit.name}}" />
+        <button class="delete-btn" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<div class="no-rows">No benefits found.</div>
+{% endif %}

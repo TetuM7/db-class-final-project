@@ -1,0 +1,49 @@
+{% block navbar %}
+<div class="nav-container">
+  <h2>Reed & Tetu's DBMS</h2>
+  <div class="navbar">
+  <a href="/employees" class="{{ 'active' if primary_tab == 'employees' else '' }}">Employees</a>
+  <a href="/employee" class="{{ 'active' if primary_tab == 'employee_details' else '' }}">Employee Info</a>
+  <a href="/positions" class="{{ 'active' if primary_tab == 'positions' else '' }}">Job Positions</a>
+  <a href="/projects" class="{{ 'active' if primary_tab == 'projects' else '' }}">Projects</a>
+  <a href="/project" class="{{ 'active' if primary_tab == 'project' else '' }}">Project Info</a>
+  <a href ="/roles" class="{{ 'active' if primary_tab == 'roles' else '' }}">Role Types</a>
+  <a href="/departments" class="{{ 'active' if primary_tab == 'departments' else '' }}">Departments</a>
+  <a href="/statuses" class="{{ 'active' if primary_tab == 'statuses' else '' }}">Project Status Types</a>
+  <a href="/benefits" class="{{ 'active' if primary_tab == 'benefits' else '' }}">Benefits</a>
+  <a href="/salaries" class="{{ 'active' if primary_tab == 'salaries' else '' }}">Salaries</a>
+</div>
+</div>
+
+<style>
+.nav-container {
+  height: 100vh;
+  width: 20%;
+  background-color: #f8f9fa;
+  padding: 20px;
+  padding-right: 0;
+}
+  .navbar {
+    display: flex;
+    flex-direction: column;
+    
+  }
+
+  .navbar a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    padding-top: 10px;
+    padding-right: 20px;
+  }
+  .navbar a:hover {
+    border-bottom: 1px solid #222;
+    font-weight: bold;
+  }
+
+  .navbar a.active {
+    font-weight: bold;
+    text-decoration: underline;
+  }
+</style>
+{% endblock %}

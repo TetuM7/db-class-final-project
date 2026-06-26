@@ -1,0 +1,17 @@
+<div class="subnav">
+  <a
+    href="/salaries/"
+    class="{{ 'active' if secondary_tab == 'by_position' else '' }}"
+    >By Position</a
+  >
+  <a
+    href="/salaries/audit"
+    class="{{ 'active' if secondary_tab == 'audit' else '' }}"
+    >Audit (By Gender)</a
+  >
+  <a
+    href="/salaries/underpaid?threshold=10000"
+    class="{{ 'active' if secondary_tab == 'underpaid' else '' }}"
+    >Underpaid Females</a
+  >
+</div>

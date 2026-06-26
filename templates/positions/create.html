@@ -1,0 +1,59 @@
+{% extends "base.html" %} {% block content %} {% include
+'subnavs/positions.html' %}
+
+<h1>New Position</h1>
+<h4>Create a new job position.</h4>
+<form action="{{ url_for('positions.create_position') }}" method="post">
+  <label for="position_name">Position Name</label>
+  <input
+    type="text"
+    id="position_name"
+    name="position_name"
+    placeholder="Position Name"
+    required
+  />
+
+  <label for="minimum_salary">Minimum Salary</label>
+  <input
+    type="number"
+    id="minimum_salary"
+    name="minimum_salary"
+    placeholder="Minimum Salary"
+    required
+  />
+
+  <label for="maximum_salary">Maximum Salary</label>
+  <input
+    type="number"
+    id="maximum_salary"
+    name="maximum_salary"
+    placeholder="Maximum Salary"
+    required
+  />
+
+  <button type="submit">Create Position</button>
+</form>
+
+<style>
+  form {
+    max-width: 800px;
+    background: #fff;
+    border-radius: 5px;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+
+{% endblock %}

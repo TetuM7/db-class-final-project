@@ -1,0 +1,37 @@
+{% extends "base.html" %} {% block content %} {% include
+'subnavs/employees.html' %}
+
+<h1>Most Common Attribute</h1>
+{% with field = request.args.get('field') %}
+<!-- Form for searching by department -->
+{% if field %}
+<h4>Showing the most common value for the {{field}} field.</h4>
+{% else %}
+<h4>Select a field to see the most common value for that field.</h4>
+{% endif %}
+<form action="{{ url_for('employees.most_common') }}" method="get" class="main-form">
+  <label for="field">Field Name</label>
+  <select name="field">
+    <option value="dob"
+      {% if field == 'dob' %} selected {% endif %}>Date of Birth</option>
+    <option value="zip_code"
+      {% if field == 'zip_code' %} selected {% endif %}
+    >Zip Code</option>
+    <option
+      value="city"
+      {% if field == 'city' %} selected {% endif %}
+      >City</option>
+    <option
+      value="state"
+      {% if field == 'state' %} selected {% endif %}
+      >State</option>
+    <option
+      value="academic_degree"
+      {% if field == 'academic_degree' %} selected {% endif %}
+    >Academic Degree</option>
+  </select>
+  <button type="submit">Search</button>
+</form>
+{%endwith %}
+
+{% include 'util/employee_table.html' %} {% endblock %}

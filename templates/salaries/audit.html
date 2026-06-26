@@ -1,0 +1,6 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/salaries.html'
+%}
+<h1>Salaries Audit</h1>
+<h4>Showing the salary breakdown by position, role, and gender for all active employees.</h4>
+{% include 'util/salary_audit_table.html' %} 
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/benefits.html'
+%}
+<h1>New Employee Benefit</h1>
+<h4>Assign a benefit to an employee.</h4>
+
+<form action="{{url_for('benefits.assign_benefit')}}" method="post">
+  <label for="ssn">Employee</label>
+  <select name="ssn">
+    {% for employee_iter in employees %}
+    <option value="{{employee_iter.ssn}}">
+    {{employee_iter.first_name}} {{employee_iter.last_name}} ({{employee_iter.ssn}})
+    </option>
+    {% endfor %}
+  </select>
+  <label for="benefit_name">Benefit</label>
+  <select name="benefit_name">
+    {% for benefit_iter in benefits %}
+    <option value="{{benefit_iter.name}}">{{benefit_iter.name}}</option>
+    {% endfor %}
+  </select>
+  <label for="start_date">Start Date</label>
+  <input type="date" name="start_date" placeholder="Start Date" />
+  <label for="end_date">End Date</label>
+  <input
+    type="date"
+    name="end_date"
+    placeholder="End Date (Blank if present)"
+  />
+  <button type="submit">Assign Benefit</button>
+</form>
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

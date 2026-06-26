@@ -1,0 +1,39 @@
+{% if positions|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Job Position Name</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Salary</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+
+  {% for position in positions %}
+  <tr>
+    <td>{{ position.job_position_name }}</td>
+    <td>{{ position.start_date }}</td>
+    <td>{{ position.end_date }}</td>
+    <td>{{ position.salary }}</td>
+    <td>
+      {% if position.end_date == None %}
+      <a
+        href="{{url_for('positions.update_employee_position', ssn=position.employee_ssn)}}"
+        >Update</a
+    </td>
+    {% endif %}
+    <td>
+      <form action="{{url_for('positions.delete_employee_position')}}" method="POST">
+        <input type="hidden" name="employee_ssn" value="{{position.employee_ssn}}" />
+        <input type="hidden" name="job_position_name" value="{{position.job_position_name}}" />
+        <input type="hidden" name="start_date" value="{{position.start_date}}" />
+        <button class="delete-btn" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<div class="no-rows">No positions found for the employee.</div>
+{% endif %}

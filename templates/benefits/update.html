@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block content %} {% include
+'subnavs/benefits.html' %}
+<h1>Update Benefit Name</h1>
+<h4>Update the name of an existing benefit.</h4>
+{% with current_benefit = request.args.get('benefit') %}
+<form action="{{url_for('benefits.update_benefit')}}" method="POST">
+  <label for="benefit_name">Existing Benefit</label>
+  <select name="old_benefit_name">
+    {% for benefit_iter in benefits %}
+    <option value="{{benefit_iter.name}}"
+      {% if benefit_iter.name == current_benefit %}
+      selected
+      {% endif %}
+    >{{benefit_iter.name}}</option>
+    {% endfor %}
+  </select> 
+  <label for="new_name">New Benefit Name</label>
+  <input
+    type="text"
+    id="new_name"
+    name="new_name"
+    placeholder="Enter New Benefit Name"
+    required
+  />
+  <button type="submit">Update</button>
+</form>
+{% endwith %}
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}
+

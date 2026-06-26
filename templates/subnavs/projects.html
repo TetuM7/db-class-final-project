@@ -1,0 +1,30 @@
+<div class="subnav">
+  <a href="/projects/" class="{{ 'active' if secondary_tab == 'all' else '' }}"
+    >All Projects</a
+  >
+  <a
+    href="/projects/search_by_status"
+    class="{{ 'active' if secondary_tab == 'search_by_status' else '' }}"
+    >Search By Status</a
+  >
+  <a
+    href="/projects/search_by_department"
+    class="{{ 'active' if secondary_tab == 'search_by_department' else ''}}"
+    >Search By Department</a
+  >
+  <a
+    href="/projects/leaders"
+    class="{{ 'active' if secondary_tab == 'leaders' else '' }}"
+    >Current Project Leaders
+  </a>
+  <a
+    href="/projects/create"
+    class="{{ 'active' if secondary_tab == 'create' else '' }}"
+    >New Project</a
+  >
+  <a
+    href="/projects/update"
+    class="{{ 'active' if secondary_tab == 'update' else '' }}"
+    >Update Project</a
+  >
+</div>

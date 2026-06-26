@@ -1,0 +1,19 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/employee.html'
+%}
+<h1>Employee Departments</h1>
+<h4>See all of an employee's current and past departments.</h4>
+<form action="{{url_for('employee.get_employee_departments')}}" method="get" class="main-form">
+
+  <select name="ssn">
+    {% for employee_iter in employees %}
+    <option {% if employee_iter.ssn == employee_ssn %}selected{% endif %}  value="{{employee_iter.ssn}}">{{employee_iter.first_name}} {{employee_iter.last_name}} ({{employee_iter.ssn}})</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Get Details</button>
+</form>
+{% if request.args.get('ssn') %}
+{% include 'util/employeedepartments_table.html' %}
+{% endif %} 
+{% endblock %}
+
+

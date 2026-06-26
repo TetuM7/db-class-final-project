@@ -1,0 +1,37 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/roles.html' %}
+<h1>Update project role</h1>
+<h4>Update the name of an existing type of project role.</h4>
+<form action="{{url_for('roles.update_role')}}" method="POST">
+  <label for="old_role_name">Existing Role</label>
+  <select name="old_role_name">
+    {% for role_iter in roles %}
+    <option value="{{role_iter.role_name}}">{{role_iter.role_name}}</option>
+    {% endfor %}
+  </select>
+  <label for="new_name">New Role Name</label>
+  <input
+    type="text"
+    id="new_role_name"
+    name="new_role_name"
+    placeholder="New Role Name"
+    required
+  />
+  <button type="submit">Update Role</button>
+</form>
+
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

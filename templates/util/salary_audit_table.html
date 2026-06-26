@@ -1,0 +1,21 @@
+{% if rows|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Job Position</th>
+    <th>Years of Experience</th>
+    <th>Gender</th>
+    <th># of Employees</th>
+    <th>Avg Salary</th>
+  </tr>
+
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.job_position_name }}</td>
+    <td>{{ row.experience_tier }}</td>
+    <td>{{ row.gender }}</td>
+    <td>{{ row.num_employees }}</td>
+    <td>{{ row.avg_salary }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+{% include 'subnavs/employees.html' %}
+
+<h1>Update Employee</h1>
+<h4>Update an employee's information.</h4>
+<!-- Form for selecting an employee -->
+<form action=" {{ url_for('employees.update_employee')}}" method="GET">
+  <label for="employee_ssn">Select Employee</label>
+  <select id="employee_ssn" name="employee_ssn" required>
+    {% for employee in employees %}
+    <option value="{{ employee.ssn }}" {% if selected_employee and selected_employee.ssn == employee.ssn %}selected{% endif %}>
+    {{ employee.first_name }} {{ employee.last_name }} ({{ employee.ssn }})
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Load Employee</button>
+</form>
+
+<!-- Form for updating an employee -->
+{% if selected_employee %}
+<form action="{{ url_for('employees.update_employee_post') }}" method="post">
+
+  <label for="ssn">SSN</label>
+  <input type="text" id="ssn" name="ssn" value="{{ selected_employee.ssn }}" readonly />
+
+  <label for="employee_number">Employee Number</label>
+  <input type="text" id="employee_number" name="employee_number" value="{{ selected_employee.employee_number }}" required />
+
+  <label for="first_name">First Name</label>
+  <input type="text" id="first_name" name="first_name" value="{{ selected_employee.first_name }}" required />
+
+  <label for="last_name">Last Name</label>
+  <input type="text" id="last_name" name="last_name" value="{{ selected_employee.last_name }}" required />
+
+  <label for="dob">Date of Birth</label>
+  <input type="date" id="dob" name="dob" value="{{ selected_employee.dob }}" required />
+
+  <label for="street_address">Street Address</label>
+  <input type="text" id="street_address" name="street_address" value="{{ selected_employee.street_address }}" required />
+
+  <label for="city">City</label>
+  <input type="text" id="city" name="city" value="{{ selected_employee.city }}" required />
+
+  <label for="state">State</label>
+  <input type="text" id="state" name="state" value="{{ selected_employee.state }}" required />
+
+  <label for="zip_code">Zip Code</label>
+  <input type="text" id="zip_code" name="zip_code" value="{{ selected_employee.zip_code }}" required />
+
+  <label for="phone_number">Phone Number</label>
+  <input type="tel" id="phone_number" name="phone_number" value="{{ selected_employee.phone_number }}" required />
+
+  <label for="academic_degree">Academic Degree</label>
+  <input type="text" id="academic_degree" name="academic_degree" value="{{ selected_employee.academic_degree }}" />
+
+  <label for="gender">Gender</label>
+  <select id="gender" name="gender" required>
+    <option value="M" {% if selected_employee.gender == 'M' %}selected{% endif %}>Male</option>
+    <option value="F" {% if selected_employee.gender == 'F' %}selected{% endif %}>Female</option>
+    <option value="O" {% if selected_employee.gender == 'O' %}selected{% endif %}>Other</option>
+  </select>
+
+  <label for="years_of_experience">Years of Experience</label>
+  <input
+    type="number"
+    id="years_of_experience"
+    name="years_of_experience"
+    min="0"
+    value="{{ selected_employee.years_of_experience }}"
+  />
+
+  <button type="submit">Update Employee</button>
+</form>
+{% endif %}
+
+<style>
+  form {
+    max-width: 800px;
+    background: #fff;
+    border-radius: 5px;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+
+{% endblock %}

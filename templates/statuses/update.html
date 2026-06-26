@@ -1,0 +1,41 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/statuses.html'
+%}
+{% with update_status = request.args.get('update_status') %}
+<h1>Update Project Status</h1>
+<h4>Change the name of an existing project status.</h4>
+<form action="{{url_for('statuses.update_status')}}" method="POST">
+  <label for="status">Existing Status</label>
+  <select name="status">
+    {% for status in statuses %}
+    <option value="{{status.status}}"
+      {% if status.status == update_status %} selected {% endif %}
+    >{{status.status}}</option>
+    {% endfor %}
+  </select>
+  <label for="new_status">New Status Name</label>
+  <input
+    type="text"
+    id="new_status"
+    name="new_status"
+    placeholder="New Status Name"
+    required
+  />
+  <button type="submit">Update Role</button>
+</form>
+{% endwith %}
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/employee.html'
+%}
+<h1>Employee Details</h1>
+<h4>See details of an employee.</h4>
+
+<form action="{{url_for('employee.get_employee_details')}}" method="get" class="main-form">
+  <select name="ssn">
+    {% for employee_iter in employees %}
+    <option {% if employee_iter.ssn == employee.ssn %}selected{% endif %}  value="{{employee_iter.ssn}}">{{employee_iter.first_name}} {{employee_iter.last_name}} ({{employee_iter.ssn}})
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Get Details</button>
+</form>
+  {% if employee %}
+  <div class="info_container">
+      <div class="info">
+          <label>SSN:</label>
+          <span>{{ employee.ssn }}</span>
+      </div>
+      <div class="info">
+          <label>Employee Number:</label>
+          <span>{{ employee.employee_number }}</span>
+      </div>
+      <div class="info">
+          <label>First Name:</label>
+          <span>{{ employee.first_name }}</span>
+      </div>
+      <div class="info">
+          <label>Last Name:</label>
+          <span>{{ employee.last_name }}</span>
+      </div>
+      <div class="info">
+          <label>Date of Birth:</label>
+          <span>{{ employee.dob }}</span>
+      </div>
+      <div class="info">
+          <label>Street Address:</label>
+          <span>{{ employee.street_address }}</span>
+      </div>
+      <div class="info">
+          <label>City:</label>
+          <span>{{ employee.city }}</span>
+      </div>
+      <div class="info">
+          <label>State:</label>
+          <span>{{ employee.state }}</span>
+      </div>
+      <div class="info">
+          <label>Zip Code:</label>
+          <span>{{ employee.zip_code }}</span>
+      </div>
+      <div class="info">
+          <label>Phone Number:</label>
+          <span>{{ employee.phone_number }}</span>
+      </div>
+      <div class="info">
+          <label>Academic Degree:</label>
+          <span>{{ employee.academic_degree }}</span>
+      </div>
+      <div class="info">
+          <label>Gender:</label>
+          <span>{{ employee.gender }}</span>
+      </div>
+      <div class="info">
+          <label>Years of Experience:</label>
+          <span>{{ employee.years_of_experience }}</span>
+      </div>
+  </div>
+  {% endif %}
+
+{% endblock %}
+

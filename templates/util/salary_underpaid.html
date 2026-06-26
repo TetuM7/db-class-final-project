@@ -1,0 +1,25 @@
+{% if rows|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Employee Name</th>
+    <th>Experience Tier</th>
+    <th>Past Position</th>
+    <th>Flagged Past Salary</th>
+    <th>Comparable Avg. Male Salary</th>
+    <th>Salary Gap</th>
+    <th>Employee's Current Salary</th>
+  </tr>
+
+  {% for row in rows %}
+  <tr>
+    <td>{{row.first_name}} {{row.last_name}}</td>
+    <td>{{row.experience_tier}}</td>
+    <td>{{row.job_position_name}}</td>
+    <td>{{row.flagged_salary|round(2)}}</td>
+    <td>{{row.male_average|round(2)}}</td>
+    <td>{{ (row.male_average - row.flagged_salary)|round(2) }}</td>
+    <td>{{row.current_salary}}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}

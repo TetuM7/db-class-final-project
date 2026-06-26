@@ -1,0 +1,37 @@
+{% extends "base.html" %} {% block content %} {% include
+'subnavs/departments.html' %}
+<h1>Update Department Name</h1>
+<h4>Update an existing department name.</h4>
+<form action="{{url_for('departments.update_department')}}" method="POST">
+  <label for="department_name">Existing Department</label>
+  <select name="department_name">
+    {% for department_iter in departments %}
+    <option value="{{department_iter.name}}">{{department_iter.name}}</option>
+    {% endfor %}
+  </select>
+  <label for="new_name">New Department Name</label>
+  <input
+    type="text"
+    id="new_name"
+    name="new_name"
+    placeholder="Enter New Department Name"
+    required
+  />
+  <button type="submit">Update</button>
+</form>
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

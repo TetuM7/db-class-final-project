@@ -1,0 +1,24 @@
+{% if projects|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Project ID</th>
+    <th>Project Name</th>
+    <th>Project Status</th>
+    <th>Current Leader Name</th>
+    <th>Leader Start Date</th>
+  </tr>
+
+  {% for project in projects %}
+  <tr>
+    <td>{{ project.project_id }}</td>
+    <td>{{ project.project_name }}</td>
+    <td>{{ project.status }}</td>
+    <td>{{ project.first_name }} {{project.last_name}}</td>
+    <td>{{ project.start_date }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<div class="no-rows">No projects found.</div>
+{% endif %}

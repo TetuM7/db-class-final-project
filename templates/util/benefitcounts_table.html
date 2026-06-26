@@ -1,0 +1,18 @@
+{% if benefits|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Benefit Name</th>
+    <th>Employee Count</th>
+  </tr>
+
+  {% for benefit in benefits %}
+  <tr>
+    <td>{{ benefit.benefit_name }}</td>
+    <td>{{ benefit.employee_count }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<div class="no-rows">No benefits found.</div>
+{% endif %}

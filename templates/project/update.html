@@ -1,0 +1,52 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/project.html'
+%}
+<h1>Update Project Role</h1>
+<h4>Update the role of an employee on a project.</h4>
+
+<form action="{{ url_for('project.update_project_role') }}" method="get">
+  <label for="employeeproject_id">Employee Project</label>
+  <select name="employeeproject_id" id="employeeproject_id">
+    {% for employeeproject in employee_projects %}
+  <option value="{{ employeeproject.employeeproject_id }}"
+    {% if employeeproject.employeeproject_id == employee_project.employeeproject_id %}
+      selected
+          {% endif %}>{{ employeeproject.first_name }} {{ employeeproject.last_name}} - {{ employeeproject.project_name }} ({{ employeeproject.project_role}}, started on {{employeeproject.start_date}})</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Load Employee Project</button>
+  </form>
+
+  {% if employee_project %}
+  <form action="{{ url_for('project.update_project_role') }}" method="post">
+    <input type="hidden" name="employeeproject_id" value="{{ employee_project.employeeproject_id }}">
+    <label for="employee_name">Employee</label>
+    <input type="text" name="employee_name" value="{{ employee_project.first_name }} {{ employee_project.last_name }}" readonly/>
+    <label for="project_name">Project</label>
+    <input type="text" name="project_name" value="{{ employee_project.project_name }}" readonly/>
+    <label for="role_name">Role</label>
+    <input type="text" name="role_name" value="{{ employee_project.project_role }}" readonly/>
+    <label for="start_date">Start Date</label>
+    <input type="date" name="start_date" value="{{ employee_project.start_date }}"/>
+    <label for="end_date">End Date</label>
+    <input type="date" name="end_date" value="{{ employee_project.end_date }}" />
+    <button type="submit">Update Project Role</button>
+  </form>
+  {% endif %}
+    <style>
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}
+

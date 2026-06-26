@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/roles.html' %}
+<h1>New project role</h1>
+<h4>Create a new type of role for a project.</h4>
+<form action="{{url_for('roles.create_role')}}" method="POST">
+  <label for="role_name">Roles Name</label>
+  <input
+    type="text"
+    id="role_name"
+    name="role_name"
+    placeholder="Enter Role Name"
+    required
+  />
+  <button type="submit">Create Role</button>
+</form>
+
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

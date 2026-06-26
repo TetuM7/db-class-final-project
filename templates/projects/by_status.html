@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/projects.html'
+%}
+<h1>Search Projects By Status</h1>
+{% if request.args.get('status') %}
+<h4>Showing {{projects|length}} projects with status "{{request.args.get('status')}}".</h4>
+{% else %}
+<h4>Search for projects by status.</h4>
+{% endif %}
+<form action="{{url_for('projects.search_by_status')}}" method="GET" class="main-form">
+  <label for="status">Status</label>
+  <select name="status">
+    {% for status in project_statuses %}
+    <option value="{{status.status}}"
+    {% if status.status == request.args.get('status') %} selected {% endif %}
+    >{{status.status}}</option>
+    {% endfor %}
+    <option value="active">Active Projects (in-progress or new)</option>
+  </select>
+  <button type="submit">Search</button>
+</form>
+{% if request.args.get('status') %}
+{% include 'util/projects_table.html' %} 
+{% endif %}
+{% endblock %}

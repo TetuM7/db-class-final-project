@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+{% include 'subnavs/projects.html' %}
+
+<h1>Update Project</h1>
+<h4>Update a project's name, department, or status.</h4>
+<form action=" {{ url_for('projects.update_project')}}" method="GET">
+  <label for="project_id">Select Project</label>
+  <select id="project_id" name="project_id" required>
+    {% for project in projects %}
+    <option value="{{ project.project_id }}" {% if selected_project and selected_project.project_id == project.project_id %}selected{% endif %}>
+    {{ project.project_name }} ({{ project.project_id }}) 
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Load Project</button>
+</form>
+
+<!-- Form for updating an employee -->
+{% if selected_project %}
+<form action="{{ url_for('projects.update_project') }}" method="post">
+
+  <input type="hidden" name="project_id" value="{{ selected_project.project_id }}">
+  <label for="project_name">Project Name</label>
+  <input type="text" id="project_name" name="project_name" value="{{ selected_project.project_name }}" required>
+
+  <label for="department_name">Department</label>
+  <select name="department_name">
+    {% for department_iter in departments %}
+    <option value="{{department_iter.name}}" {% if selected_project.department_name == department_iter.name %}selected{% endif %}>{{department_iter.name}}</option>
+    {% endfor %}
+  </select>
+
+  <label for="project_status">Project Status</label>
+  <select name="project_status">
+    {% for status in project_statuses %}
+    <option value="{{status.status}}" {% if selected_project.status == status.status %}selected{% endif %}>{{status.status}}</option>
+    {% endfor %}
+  </select>
+
+  <button type="submit">Update Project</button>
+</form>
+{% endif %}
+
+<style>
+  form {
+    max-width: 800px;
+    background: #fff;
+    border-radius: 5px;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+
+{% endblock %}
+
+

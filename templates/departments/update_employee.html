@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/departments.html'
+%}
+<h1>Update Employee Department</h1>
+<h4>Update an employee's department.</h4>
+{% with ssn = request.args.get('ssn'), department_name = request.args.get('department_name'), start_date
+= request.args.get('start_date') %}
+
+<form action="{{url_for('departments.update_employee_department')}}" method="POST">
+  <label for="ssn">Employee</label>
+  <select name="ssn">
+    {% for employee_iter in employees %}
+    <option value="{{employee_iter.ssn}}"
+      {% if employee_iter.ssn == ssn %}selected{% endif %}
+    >
+    {{employee_iter.first_name}} {{employee_iter.last_name}} ({{employee_iter.ssn}})
+    </option>
+    {% endfor %}
+  </select>
+  <label for="department_name">Department</label>
+  <select name="department_name">
+    {% for department_iter in departments %}
+    <option value="{{department_iter.name}}"
+      {% if department_iter.name == department_name %}selected{% endif %}
+    >
+      {{department_iter.name}}
+    </option>
+    {% endfor %}
+  </select>
+  <label for="start_date">Start Date</label>
+  <input type="date" name="start_date" value="{{start_date}}" />
+  <label for="end_date">End Date</label>
+  <input type="date" name="end_date"/>
+  <button type="submit">Update</button>
+</form>
+{% endwith %}
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}
+
+

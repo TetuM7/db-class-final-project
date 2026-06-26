@@ -1,0 +1,23 @@
+{% if employees|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>SSN</th>
+    <th>Employee Name</th>
+    <th>Lowest Salary</th>
+    <th>Highest Salary</th>
+    <th>Percent Increase</th>
+  </tr>
+
+  {% for employee in employees %}
+  <tr>
+    <td>{{ employee.ssn }}</td>
+    <td>{{ employee.first_name }} {{ employee.last_name }}</td>
+    <td>{{ employee.min_salary }}</td>
+    <td>{{ employee.max_salary }}</td>
+    <td>{{ (employee.max_salary/employee.min_salary*100 - 100)|round(2) }}%</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="no-rows">No employees returned.</div>
+{% endif %}

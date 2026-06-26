@@ -1,0 +1,28 @@
+<tr>
+  <td>{{employee.ssn}}</td>
+  <td>{{employee.employee_number}}</td>
+  <td>{{employee.first_name}}</td>
+  <td>{{employee.last_name}}</td>
+  <td>{{employee.dob}}</td>
+  <td>{{employee.street_address}}</td>
+  <td>{{employee.city}}</td>
+  <td>{{employee.state}}</td>
+  <td>{{employee.zip_code}}</td>
+  <td>{{employee.phone_number}}</td>
+  <td>{{employee.academic_degree}}</td>
+  <td>{{employee.gender}}</td>
+  <td>{{employee.years_of_experience}}</td>
+  <td>
+    <a
+      href="{{url_for('employees.update_employee', employee_ssn=employee.ssn)}}"
+      class="update-btn"
+      >Update</a
+    >
+  </td>
+  <td>
+    <form action="{{url_for('employees.delete_employee')}}" method="POST">
+      <input type="hidden" name="ssn" value="{{employee.ssn}}" />
+      <button class="delete-btn" type="submit">Delete</button>
+    </form>
+  </td>
+</tr>

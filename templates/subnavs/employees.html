@@ -1,0 +1,35 @@
+<div class="subnav">
+  <a href="/employees/" class="{{ 'active' if secondary_tab == 'all' else '' }}"
+    >All Employees</a
+  >
+  <a
+    href="/employees/search_by_department"
+    class="{{ 'active' if secondary_tab == 'search_by_department' else '' }}"
+    >Search By Department</a
+  >
+  <a
+    href="/employees/search_by_project"
+    class="{{ 'active' if secondary_tab == 'search_by_project' else '' }}"
+    >Search By Project
+  </a>
+  <a
+    href="/employees/most_common?field=zip_code"
+    class="{{ 'active' if secondary_tab == 'most_common' else '' }}"
+    >Most Common</a
+  >
+  <a
+    href="/employees/salary_increase?percent=20"
+    class="{{ 'active' if secondary_tab == 'salary_increase' else '' }}"
+    >Salary Increase Tracker</a
+  >
+  <a
+    href="/employees/new"
+    class="{{ 'active' if secondary_tab == 'new' else '' }}"
+    >New Employee</a
+  >
+  <a
+    href="/employees/update"
+    class="{{ 'active' if secondary_tab == 'update' else '' }}"
+    >Update Employee</a
+  >
+</div>

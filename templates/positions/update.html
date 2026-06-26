@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+{% include 'subnavs/positions.html' %}
+
+<h1>Update Position</h1>
+<h4>Update a job position's name and salary range.</h4>
+<form action=" {{ url_for('positions.update_position')}}" method="GET" class="main-form">
+  <label for="position_name">Select Position</label>
+  <select id="position_name" name="position_name" required>
+    {% for position in positions %}
+    <option value="{{ position.name }}" {% if selected_position and selected_position.name == position.name %}selected{% endif %}>
+      {{ position.name }} 
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Load Position</button>
+</form>
+
+<!-- Form for updating an employee -->
+{% if selected_position %}
+<form action="{{ url_for('positions.update_position') }}" method="post">
+
+  <input type="hidden" name="position_name" value="{{ selected_position.name }}">
+  <label for="new_position_name">Position Name</label>
+  <input type="text" id="new_position_name" name="new_position_name" value="{{ selected_position.name }}" required>
+
+  <label for="new_minimum_salary">Minimum Salary</label>
+  <input type="number" id="new_minimum_salary" name="new_minimum_salary" value="{{ selected_position.min_salary }}" required>
+
+  <label for="new_maximum_salary">Maximum Salary</label>
+  <input type="number" id="new_maximum_salary" name="new_maximum_salary" value="{{ selected_position.max_salary }}" required>
+
+  <button type="submit">Update Position</button>
+</form>
+{% endif %}
+
+<style>
+  form {
+    max-width: 800px;
+    background: #fff;
+    border-radius: 5px;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+
+{% endblock %}
+

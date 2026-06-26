@@ -1,0 +1,24 @@
+{% with project_id = request.args.get('project_id') %}
+<div class="subnav">
+  <a
+    href="{{ url_for('project.get_project_details', project_id=project_id) }}"
+    class="{{ 'active' if secondary_tab == 'overview' else '' }}"
+    >Overview</a
+  >
+  <a
+    href="{{ url_for('project.get_project_roles', project_id=project_id) }}"
+    class="{{ 'active' if secondary_tab == 'roles' else '' }}"
+    >Project Roles
+  </a>
+  <a
+    href="/project/assign"
+    class="{{ 'active' if secondary_tab == 'assign' else '' }}"
+    >Assign Role</a
+  >
+  <a
+    href="/project/update"
+    class="{{ 'active' if secondary_tab == 'update' else '' }}"
+    >Update Role</a
+  >
+</div>
+{% endwith %}

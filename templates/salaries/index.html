@@ -1,0 +1,6 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/salaries.html'
+%}
+<h1>Salaries Stats By Position</h1>
+<h4>Showing the average, minimum, and maximum salaries for each position that is currently active.</h4>
+{% include 'util/salary_stats_table.html' %}
+{% endblock %}

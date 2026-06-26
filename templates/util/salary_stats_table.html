@@ -1,0 +1,21 @@
+{% if rows|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Job Position</th>
+    <th>Employee Count</th>
+    <th>Min Salary</th>
+    <th>Max Salary</th>
+    <th>Avg Salary</th>
+  </tr>
+
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.job_position_name }}</td>
+    <td>{{ row.employee_count }}</td>
+    <td>{{ row.min_salary }}</td>
+    <td>{{ row.max_salary }}</td>
+    <td>{{ row.avg_salary }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}

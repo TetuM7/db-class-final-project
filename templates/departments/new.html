@@ -1,0 +1,32 @@
+{% extends "base.html" %} {% block content %} {% include
+'subnavs/departments.html' %}
+<h1>New department</h1>
+<h4>Create a new department.</h4>
+<form action="{{url_for('departments.create_department')}}" method="POST">
+  <label for="name">Department Name</label>
+  <input
+    type="text"
+    id="name"
+    name="name"
+    placeholder="Enter Department Name"
+    required
+  />
+  <button type="submit">Create Department</button>
+</form>
+
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

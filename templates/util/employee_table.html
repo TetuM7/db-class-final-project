@@ -1,0 +1,27 @@
+{% if employees|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>SSN</th>
+    <th>Employee #</th>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>DOB</th>
+    <th>Street Address</th>
+    <th>City</th>
+    <th>State</th>
+    <th>Zip</th>
+    <th>Phone</th>
+    <th>Academic Degree</th>
+    <th>Gender</th>
+    <th>YOE</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+
+  {% for employee in employees %} {% include 'util/employee_tr.html' %} {%
+  endfor %}
+</table>
+
+{% else %}
+<div class="no-rows">No employees returned.</div>
+{% endif %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/benefits.html'
+%}
+<h1>Update Employee Benefit</h1>
+<h4>Update the end date of an employee benefit.</h4>
+{% with id = request.args.get('benefit_id') %}
+<form action="{{url_for('benefits.update_employee_benefit')}}" method="GET">
+  <label for="benefit_id">Select Employee Benefit</label>
+  <select name="benefit_id">
+    {% for benefit in benefits %}
+    <option value="{{benefit.benefit_id}}" 
+      {% if selected_benefit and id == benefit.benefit_id|string %}selected{% endif %}
+    >
+      {{benefit.first_name}} {{benefit.last_name}} - {{benefit.benefit_name}} (Starting
+      {{benefit.start_date}})
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Load Benefit</button>
+</form>
+{% endwith %}
+{% if selected_benefit %}
+<form action="{{url_for('benefits.update_employee_benefit')}}" method="POST">
+  <input type="hidden" name="benefit_id" value="{{selected_benefit.benefit_id}}" />
+  <input type="hidden" name="ssn" value="{{selected_benefit.employee_ssn}}" />
+  <label for="benefit_name">Benefit Name</label>
+  <input
+    type="text"
+    id="benefit_name"
+    name="benefit_name"
+    value="{{selected_benefit.benefit_name}}"
+    readonly
+    />
+  <label for="start_date">Start Date</label>
+  <input
+    type="date"
+    id="start_date"
+    name="start_date"
+    value="{{selected_benefit.start_date}}"
+  />
+  <p>Note: To update a health benefit, please assign a new benefit instead. By assigning a new benefit, the existing benefit will get the same end date as the next start date.</p>
+  <label for="new_end_date">End Date</label>
+  <input
+    type="date"
+    id="end_date"
+    name="end_date"
+    value="{{selected_benefit.end_date}}"
+  />
+  <button type="submit">Update Benefit</button>
+</form>
+{% endif %}
+<style>
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}

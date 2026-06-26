@@ -1,0 +1,27 @@
+<div class="subnav">
+  <a
+    href="/departments/"
+    class="{{ 'active' if secondary_tab == 'overview' else '' }}"
+    >All Departments</a
+  >
+  <a
+    href="/departments/create"
+    class="{{ 'active' if secondary_tab == 'create' else '' }}"
+    >New Department</a
+  >
+  <a
+    href="/departments/edit"
+    class="{{ 'active' if secondary_tab == 'update' else '' }}"
+    >Edit Department Name</a
+  >
+  <a
+    href="/departments/assign"
+    class="{{ 'active' if secondary_tab == 'assign' else '' }}"
+    >Assign Employee to Department</a
+  >
+  <a
+    href="/departments/update_employee"
+    class="{{ 'active' if secondary_tab == 'update_employee' else '' }}"
+    >Update Employee's Department</a
+  >
+</div>

@@ -1,0 +1,6 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/projects.html'
+%}
+<h1>All Projects</h1>
+<h4>Showing all {{projects|length}} projects.</h4>
+{% include 'util/projects_table.html' %} 
+{% endblock %}

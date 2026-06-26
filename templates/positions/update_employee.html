@@ -1,0 +1,52 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/positions.html'
+%}
+<h1>Update Employee Position</h1>
+<h4>Update the date range of an employee's position.</h4>
+{% with selected_employee = request.args.get('ssn') %}
+<form action="{{url_for('positions.update_employee_position')}}" method="GET" class="main-form">
+  <label for="ssn">Select Employee</label>
+  <select id="ssn" name="ssn" required>
+    {% for employee in employees %}
+    <option value="{{ employee.ssn }}" {% if selected_employee and selected_employee == employee.ssn %}selected{% endif %}>
+    {{ employee.first_name }} {{ employee.last_name }} ({{ employee.ssn }})
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Load Employee's Position</button>
+</form>
+{% endwith %}
+{% if selected_position %}
+<form action="{{url_for('positions.update_employee_position')}}" method="POST">
+  <input type="hidden" name="ssn" value="{{selected_position.employee_ssn}}">
+  <label for="position_name">Position</label>
+  <input type="text" id="position_name" name="position_name" value="{{selected_position.job_position_name}}" readonly>
+  <label for="salary">Salary</label>
+  <input type="number" id="salary" name="salary" value="{{selected_position.salary}}" readonly>
+  <p>Note: To update a salary, end this position and create a new position.</p>
+  <label for="start_date">Start Date</label>
+  <input type="date" id="start_date" name="start_date" value="{{selected_position.start_date}}" readonly>
+  <label for="new_end_date">End Date</label>
+  <input type="date" id="end_date" name="end_date" value="{{selected_position.end_date}}">
+  <button type="submit">Update Position</button>
+</form>
+{% endif %}
+<style>
+
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input,
+  select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}
+
+

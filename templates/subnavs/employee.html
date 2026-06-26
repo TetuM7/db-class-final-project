@@ -1,0 +1,29 @@
+{% with current_employee = request.args.get('ssn') %}
+<div class="subnav">
+  <a
+    href="{{ url_for('employee.get_employee_details', ssn=current_employee) }}"
+    class="{{ 'active' if secondary_tab == 'overview' else '' }}"
+    >Overview</a
+  >
+  <a
+    href="{{ url_for('employee.get_employee_positions', ssn=current_employee) }}"
+    class="{{ 'active' if secondary_tab == 'positions' else '' }}"
+    >Job Positions</a
+  >
+  <a
+    href="{{ url_for('employee.get_employee_projects', ssn=current_employee) }}"
+    class="{{ 'active' if secondary_tab == 'projects' else '' }}"
+    >Project Roles</a
+  >
+  <a
+    href="{{ url_for('employee.get_employee_departments', ssn=current_employee) }}"
+    class="{{ 'active' if secondary_tab == 'departments' else '' }}"
+    >Departments</a
+  >
+  <a
+    href="{{ url_for('employee.get_employee_benefits', ssn=current_employee) }}"
+    class="{{ 'active' if secondary_tab == 'benefits' else '' }}"
+    >Benefits</a
+  >
+</div>
+{% endwith %}

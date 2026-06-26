@@ -1,0 +1,32 @@
+{% if statuses|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Status Name</th>
+    <th># of Projects</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+
+  {% for status in statuses %}
+  <tr>
+    <td>{{ status.status }}</td>
+    <td>{{ status.num_projects }}</td>
+    <td>
+      <a
+        href="{{url_for('statuses.update_status', update_status=status.status)}}"
+        >Update</a
+      >
+    </td>
+    <td>
+      <form action="{{url_for('statuses.delete_status')}}" method="POST">
+        <input type="hidden" name="status" value="{{status.status}}" />
+        <button class="delete-btn" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<div class="no-rows">No project roles found.</div>
+{% endif %}

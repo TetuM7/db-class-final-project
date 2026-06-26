@@ -1,0 +1,41 @@
+{% if employee_benefits|length > 0 %}
+<table class="main-table">
+  <tr>
+    <th>Benefit Name</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+
+  {% for employee_benefit in employee_benefits %}
+  <tr>
+    <td>{{ employee_benefit.benefit_name }}</td>
+    <td>{{ employee_benefit.start_date }}</td>
+    <td>{{ employee_benefit.end_date }}</td>
+    <td>
+      <a
+        href="{{url_for('benefits.update_employee_benefit', benefit_id=employee_benefit.benefit_id)}}"
+        >Update</a
+      >
+    </td>
+    <td>
+      <form
+        action="{{url_for('benefits.delete_employee_benefit')}}"
+        method="POST"
+      >
+        <input
+          type="hidden"
+          name="benefit_id"
+          value="{{employee_benefit.benefit_id}}"
+        />
+        <button class="delete-btn" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<div class="no-rows">No benefits found for the employee.</div>
+{% endif %}

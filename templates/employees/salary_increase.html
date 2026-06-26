@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% block content %} {% include
+'subnavs/employees.html' %}
+
+<h1>Salary Increase</h1>
+<!-- Form for searching by department -->
+{% if request.args.get('q') %}
+<h4>Showing {{employees|length}} employees with a salary increase of at least {{request.args.get('q')}}%.</h4>
+{% else %}
+<h4>Enter a percentage to see all employees with a salary increase of at least that amount.</h4>
+{% endif %}
+<form action="{{ url_for('employees.salary_increase') }}" method="get" class="main-form">
+  <label for="q">Percent Salary Increase</label>
+  <input
+    type="number"
+    value="{{ request.args.get('q') }}"
+    id="q"
+    name="q"
+    placeholder="Enter Percentage"
+    required
+  />
+  <button type="submit">Search</button>
+</form>
+
+{% if request.args.get('q') %}
+  {% include 'util/employee_salary_table.html' %}
+{% endif %} {% endblock %}

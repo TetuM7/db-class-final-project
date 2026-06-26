@@ -1,0 +1,28 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/salaries.html'
+%}
+<h1>Underpaid Female Employees</h1>
+{% if request.args.get('threshold') %}
+<h4>
+  Showing female employees who once had a salary
+  ${{request.args.get('threshold')}} or more below male average and their
+  current salary,
+</h4>
+
+{% endif %}
+<form
+  action="{{ url_for('salaries.get_underpaid_female_employees') }}"
+  method="get"
+  class="main-form"
+>
+  <label for="threshold">Threshold</label>
+  <input
+    type="number"
+    value="{{ request.args.get('threshold') }}"
+    id="threshold"
+    name="threshold"
+    placeholder="Enter Threshold"
+    required
+  />
+  <button type="submit">Get Employees</button>
+  {% include 'util/salary_underpaid.html' %} {% endblock %}
+</form>

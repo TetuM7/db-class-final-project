@@ -1,0 +1,6 @@
+{% extends "base.html" %} {% block content %} {% include 'subnavs/benefits.html'
+%}
+<h1>All Benefit Types</h1>
+<h4>Here is a list of all {{benefits|length}} benefits available to employees</h4>
+{% include 'util/benefits_table.html' %}
+{% endblock %}
